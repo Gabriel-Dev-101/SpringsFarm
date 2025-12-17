@@ -1,0 +1,1348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/index.css">
+<title>Springs Farm</title>
+
+<style>
+    html {
+  scroll-behavior: smooth;/
+}
+
+/* =====================
+   GLOBAL
+===================== */
+body {
+  margin: 0;
+  font-family: "Lato", sans-serif;
+}
+
+/* =====================
+   NAVBAR
+===================== */
+.navbar {
+  background: green;
+  color: white;
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* LOGO */
+.logo {
+  font-size: 22px;
+  font-weight: bold;
+}
+
+/* =====================
+   DESKTOP MENU
+===================== */
+.desktop-menu {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.desktop-menu a {
+  color: white;
+  text-decoration: none;
+  font-size: 17px;
+}
+
+.desktop-menu a:hover {
+  color: #f1f1f1;
+}
+
+/* AUTH BUTTONS */
+.auth-buttons {
+  display: flex;
+  gap: 12px;
+}
+
+.auth-buttons button {
+  padding: 8px 16px;
+  border-radius: 4px;
+  border: none;
+  cursor: pointer;
+}
+
+.btn {
+  background: transparent;
+  color: white;
+  border: 1px solid white;
+}
+
+.btn-btn-primary {
+  background: white;
+  color: #111;
+}
+
+/* =====================
+   HAMBURGER (MOBILE)
+===================== */
+.openbtn {
+  display: none;
+  font-size: 24px;
+  background: none;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+/* =====================
+   SIDE PANEL
+===================== */
+.sidepanel {
+  width: 0;
+  height: 100%;
+  position: fixed;
+  top: 0;
+  right: 0;
+  background-color: rgb(8, 230, 8);
+  overflow-x: hidden;
+  transition: width 0.4s ease;
+  padding-top: 60px;
+  z-index: 1000;
+}
+
+.sidepanel a {
+  padding: 12px 32px;
+  font-size: 22px;
+  color: black;
+  text-decoration: none;
+  display: block;
+}
+
+.sidepanel a:hover {
+  color: white;
+}
+
+.sidepanel .closebtn {
+  position: absolute;
+  top: 10px;
+  right: 20px;
+  font-size: 36px;
+}
+
+/* =====================
+   RESPONSIVE
+===================== */
+@media (max-width: 768px) {
+
+  /* Hide desktop items */
+  .desktop-menu,
+  .auth-buttons {
+    display: none;
+  }
+
+  /* Show hamburger */
+  .openbtn {
+    display: block;
+  }
+}
+
+
+.slideshow-container {
+  max-width: 100%;
+  height: 590px;
+  margin:  0;
+  position: relative;
+  overflow: hidden;
+  background: #000;
+}
+.slide {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transform: scale(1.05);
+  transition: opacity 1s ease, transform 1s ease;
+}
+.slide.active {
+  opacity: 1;
+  transform: scale(1);
+}
+.slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.caption {
+  position: absolute;
+  bottom: 30px;
+  left: 30px;
+  color: white;
+  font-size: 24px;
+  background: rgba(0,0,0,0.4);
+  padding: 10px 20px;
+  border-radius: 6px;
+}
+.prev, .next {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0,0,0,0.5);
+  color: white;
+  border: none;
+  font-size: 28px;
+  padding: 12px 16px;
+  cursor: pointer;
+  border-radius: 50%;
+}
+.prev:hover, .next:hover {
+  background: rgba(0,0,0,0.8);
+}
+.prev { left: 15px; }
+.next { right: 15px; }
+.dots {
+  position: absolute;
+  bottom: 15px;
+  width: 100%;
+  text-align: center;
+}
+.dot {
+  height: 12px;
+  width: 12px;
+  margin: 0 5px;
+  background-color: rgba(255,255,255,0.5);
+  border-radius: 50%;
+  display: inline-block;
+  cursor: pointer;
+}
+.dot.active {
+  background-color: white;
+}
+
+/* Desktop */
+@media (min-width: 769px) {
+  .slideshow-container {
+    height: 600px;
+  }
+  .caption { font-size: 16px; }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .slideshow-container {
+    height: 280px;
+  }
+}
+
+
+
+</style>
+</head>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const authButtons = document.getElementById("auth-buttons");
+
+  if (!authButtons) return;
+
+  if (localStorage.getItem("isLoggedIn") === "true") {
+    authButtons.style.display = "none";
+  } else {
+    authButtons.style.display = "flex";
+  }
+});
+</script>
+
+
+<body>
+<header id="main-header">
+  <!-- your logo, links, buttons -->
+
+
+<!-- NAVBAR -->
+<header class="navbar">
+  <!-- LOGO -->
+  <div class="logo"><img src="logo.png" alt="logo" style="height: 20px; "> Springs Farm</div>
+
+  <!-- DESKTOP LINKS -->
+  <nav class="desktop-menu">
+    <a href="#">Home</a>
+    <a href="#about">About</a>
+    <a href="#vision-mission">Vision</a>
+    <a href="#contact-form">Contact</a>
+  </nav>
+
+  <!-- AUTH BUTTONS (DESKTOP) -->
+  <div id="auth-buttons">
+  <a href="login.html" class="btn">Login</a>
+  <a href="signup.html" class="btn-btn-primary">Sign Up</a>
+</div>
+
+
+  <!-- HAMBURGER (MOBILE) -->
+  <button class="openbtn" onclick="openNav()">☰</button>
+</header>
+
+<!-- MOBILE SIDE PANEL -->
+<div id="mobileMenu" class="sidepanel">
+  <a href="javascript:void(0)" class="closebtn" onclick="closeNav()">×</a>
+  <a href="#" onclick="closeNav()">Home</a>
+  <a href="#about" onclick="closeNav()">About</a>
+  <a href="#vision-mission" onclick="closeNav()">Vision</a>
+  <a href="#" onclick="closeNav()">Contact</a>
+</div>
+</header>
+
+
+
+
+
+
+<div class="slideshow-container">
+
+  <div class="slide active">
+    <img src="palm_oil_fruit1.jpg" alt="Palm oil fruit">
+    <div class="caption">Palm Oil Fruit Close Up</div>
+  </div>
+
+  <div class="slide">
+    <img src="palm_oil_plantation.jpg" alt="Palm oil plantation">
+    <div class="caption">Oil Palm Plantation</div>
+  </div>
+
+  <div class="slide">
+    <img src="palm_oil_fruit2.jpg" alt="Harvested palm fruit">
+    <div class="caption">Harvested Palm Fruit</div>
+  </div>
+
+  <button class="prev" onclick="changeSlide(-1)">❮</button>
+  <button class="next" onclick="changeSlide(1)">❯</button>
+
+  <div class="dots">
+    <span class="dot active" onclick="goToSlide(0)"></span>
+    <span class="dot" onclick="goToSlide(1)"></span>
+    <span class="dot" onclick="goToSlide(2)"></span>
+  </div>
+
+</div>
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>About Us</title>
+
+<style>
+/* =====================
+   GLOBAL
+===================== */
+body {
+  margin: 0;
+  font-family: "Lato", sans-serif;
+  background: #f5f5f5;
+}
+
+/* =====================
+   ABOUT SECTION
+===================== */
+.about-section {
+  padding: 100px 20px;
+  background: white;
+}
+
+/* Scroll animation base */
+.scroll-animate {
+  opacity: 0;
+  transform: translateY(60px);
+  transition: all 0.9s ease;
+}
+
+.scroll-animate.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.about-container {
+  max-width: 1200px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 50px;
+  align-items: center;
+}
+
+/* TEXT */
+.about-text h2 {
+  font-size: 36px;
+  margin-bottom: 20px;
+  color: #111;
+}
+
+.about-text p {
+  font-size: 16px;
+  line-height: 1.7;
+  color: #555;
+  margin-bottom: 20px;
+}
+
+.about-btn {
+  padding: 12px 24px;
+  background: #ff9800;
+  color: white;
+  border: none;
+  font-size: 15px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.about-btn:hover {
+  background: #e68900;
+  transform: translateY(-2px);
+}
+
+/* IMAGE */
+.about-image img {
+  width: 100%;
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+/* =====================
+   RESPONSIVE
+===================== */
+@media (max-width: 768px) {
+  .about-container {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .about-text h2 {
+    font-size: 28px;
+  }
+
+  .about-section {
+    padding: 70px 15px;
+  }
+}
+</style>
+
+
+<section id="about" class="about-section">
+  <div class="about-container scroll-animate">
+
+    <div class="about-text">
+      <h2>About Our Palm Oil Business</h2>
+      <p>
+        Springs Farms is an indegenious agricultural business based
+        in Edo State, our branches spreeds across 6 states in Nigeria
+        as our influence covers the boarders of Africa.
+      </p>
+
+      <button class="about-btn">INVEST WITH US</button>
+    </div>
+
+    <div class="about-image">
+      <img src="palm_oil_plantation.jpg" alt="Palm oil plantation">
+    </div>
+
+  </div>
+</section>
+
+<!-- VISION & MISSION SECTION -->
+<section id="vision-mission" class="vm-section">
+  <div class="vm-container vm-scroll-animate">
+
+    <div class="vm-card">
+      <h3>Our Vision</h3>
+      <p>
+       At SpringsFarm.ng Ltd, our Vision is to be a key Player 
+       in palm oil and palm kernel oil  Production renowned for 
+       our commitment to environmental excellence, social 
+       responsibility, and customer satisfaction hence availing 
+       innovation 
+       and Industrialization locally and globally.
+      </p>
+    </div>
+
+    <div class="vm-card">
+      <h3>Our Mission</h3>
+      <p>
+        At SpringsFarm.ng ltd Our mission is to strive at availing 
+        quality unadulterated product and service to all our 
+        customers and partners across the globe with an intent 
+        of  sustaining economic progression, innovation and 
+        industrialization.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<style>
+/* VISION & MISSION STYLES */
+.vm-section {
+  padding: 90px 20px;
+  background: #111;
+  color: white;
+}
+
+.vm-container {
+  max-width: 1100px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 40px;
+}
+
+.vm-card {
+  background: #1c1c1c;
+  padding: 40px;
+  border-radius: 12px;
+  transition: transform 0.3s ease;
+}
+
+.vm-card:hover {
+  transform: translateY(-6px);
+}
+
+.vm-card h3 {
+  font-size: 28px;
+  margin-bottom: 15px;
+  color: #ff9800;
+}
+
+.vm-card p {
+  font-size: 16px;
+  line-height: 1.7;
+  color: #ddd;
+}
+
+/* Scroll-in animation */
+.vm-scroll-animate {
+  opacity: 0;
+  transform: translateY(60px);
+  transition: all 0.9s ease;
+}
+
+.vm-scroll-animate.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .vm-container {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+}
+</style>
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Testimonials</title>
+
+<style>
+/* =====================
+   GLOBAL
+===================== */
+body {
+  margin: 0;
+  font-family: "Lato", sans-serif;
+  background: #f5f5f5;
+}
+
+/* =====================
+   TESTIMONIAL SECTION
+===================== */
+.testimonial-section {
+  padding: 100px 20px;
+  background: linear-gradient(135deg, #ffffff, #ffffff);
+  color: white;
+  text-align: center;
+}
+
+.testimonial-title {
+  font-size: 36px;
+  margin-bottom: 60px;
+  color: #ff9800;
+}
+
+/* Container */
+.testimonial-container {
+  max-width: 1200px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+/* Card */
+.testimonial-card {
+  background: #09da09;
+  padding: 35px;
+  border-radius: 14px;
+  position: relative;
+  transition: all 0.4s ease;
+}
+
+.testimonial-card::before {
+  content: "“";
+  font-size: 80px;
+  position: absolute;
+  top: -30px;
+  left: 20px;
+  color: rgba(255, 152, 0, 0.3);
+}
+
+.testimonial-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+}
+
+.testimonial-text {
+  font-size: 16px;
+  line-height: 1.7;
+  color: #ddd;
+  margin-bottom: 20px;
+}
+
+.testimonial-stars {
+  font-size: 18px;
+  color: #ff9800;
+  margin-bottom: 10px;
+}
+
+.testimonial-name {
+  font-size: 15px;
+  font-weight: bold;
+  color: #fff;
+}
+
+/* =====================
+   SCROLL ANIMATION
+===================== */
+.tm-scroll {
+  opacity: 0;
+  transform: translateY(60px);
+  transition: all 0.9s ease;
+}
+
+.tm-scroll.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* =====================
+   RESPONSIVE
+===================== */
+@media (max-width: 900px) {
+  .testimonial-container {
+    grid-template-columns: 1fr;
+  }
+
+  .testimonial-title {
+    font-size: 28px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<section class="testimonial-section">
+  <h2 class="testimonial-title tm-scroll">What Our Clients Say</h2>
+
+  <div class="testimonial-container tm-scroll">
+
+    <div class="testimonial-card">
+      <p class="testimonial-text">
+        “The quality of palm oil we receive is consistently excellent. Their
+        sustainability practices are truly commendable.”
+      </p>
+      <div class="testimonial-stars">★★★★★</div>
+      <h4 class="testimonial-name">— Adewale Johnson</h4>
+    </div>
+
+    <div class="testimonial-card">
+      <p class="testimonial-text">
+        “Reliable supply, great customer service, and premium products.
+        We trust them completely.”
+      </p>
+      <div class="testimonial-stars">★★★★★</div>
+      <h4 class="testimonial-name">— Grace Okafor</h4>
+    </div>
+
+    <div class="testimonial-card">
+      <p class="testimonial-text">
+        “Their palm oil meets international standards and has improved
+        the quality of our products.”
+      </p>
+      <div class="testimonial-stars">★★★★☆</div>
+      <h4 class="testimonial-name">— Samuel Musa</h4>
+    </div>
+
+  </div>
+</section>
+
+<center><iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d63595.91755305449!2d6.269991987911028!3d4.982009627554048!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x106a01a8ef311659%3A0x1babfaddabe3f24a!2sAgudama%20Epie%20Market!5e0!3m2!1sen!2sng!4v1766014450862!5m2!1sen!2sng" 
+width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" 
+referrerpolicy="no-referrer-when-downgrade"></iframe></center>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact Us</title>
+
+<style>
+/* =====================
+   GLOBAL
+===================== */
+body {
+  margin: 0;
+  font-family: "Lato", sans-serif;
+  background: #f5f5f5;
+}
+
+/* =====================
+   CONTACT SECTION
+===================== */
+.contact-section {
+  padding: 100px 20px;
+  background: linear-gradient(135deg, #111, #1c1c1c);
+  color: white;
+}
+
+.contact-container {
+  max-width: 1200px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 50px;
+}
+
+/* LEFT */
+.contact-info h2 {
+  font-size: 36px;
+  color: #ff9800;
+  margin-bottom: 20px;
+}
+
+.contact-info p {
+  font-size: 16px;
+  line-height: 1.7;
+  color: #ddd;
+  margin-bottom: 25px;
+}
+
+.contact-details div {
+  margin-bottom: 15px;
+  font-size: 15px;
+}
+
+/* RIGHT */
+.contact-form {
+  background: #222;
+  padding: 40px;
+  border-radius: 14px;
+}
+
+.contact-form h3 {
+  margin-bottom: 20px;
+  color: #ff9800;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 15px;
+  border-radius: 6px;
+  border: none;
+  outline: none;
+}
+
+.contact-form textarea {
+  resize: none;
+  height: 120px;
+}
+
+.contact-form button {
+  background: #ff9800;
+  border: none;
+  padding: 12px 24px;
+  color: white;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.contact-form button:hover {
+  background: #e68900;
+}
+
+/* =====================
+   FOOTER
+===================== */
+.footer {
+  background: #0b0b0b;
+  color: #bbb;
+  padding: 60px 20px 20px;
+}
+
+.footer-container {
+  max-width: 1200px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 30px;
+}
+
+.footer h4 {
+  color: white;
+  margin-bottom: 15px;
+}
+
+.footer a {
+  color: #bbb;
+  text-decoration: none;
+  display: block;
+  margin-bottom: 10px;
+  font-size: 14px;
+}
+
+.footer a:hover {
+  color: #ff9800;
+}
+
+.footer-bottom {
+  margin-top: 40px;
+  border-top: 1px solid #222;
+  padding-top: 20px;
+  text-align: center;
+  font-size: 14px;
+}
+
+/* =====================
+   SCROLL ANIMATION
+===================== */
+.cf-scroll {
+  opacity: 0;
+  transform: translateY(60px);
+  transition: all 0.9s ease;
+}
+
+.cf-scroll.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* =====================
+   RESPONSIVE
+===================== */
+@media (max-width: 900px) {
+  .contact-container {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-container {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 500px) {
+  .footer-container {
+    grid-template-columns: 1fr;
+  }
+}
+/* =====================
+   LOADING SPINNER
+===================== */
+#loading-spinner {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.6);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  z-index: 9999;
+}
+
+.spinner {
+  width: 50px;
+  height: 50px;
+  border: 5px solid #ddd;
+  border-top: 5px solid #ff9800;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+#loading-spinner p {
+  margin-top: 15px;
+  color: white;
+  font-size: 16px;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- CONTACT SECTION -->
+<section id="contact" class="contact-section">
+  <div class="contact-container cf-scroll">
+
+    <div class="contact-info">
+      <h2>Get in Touch</h2>
+      <p>
+        Have questions or want to partner with us? Reach out and our team
+        will respond promptly.
+      </p>
+
+      <div class="contact-details">
+        <div>📍 Location: Nigeria</div>
+        <div>📞 Phone: +234 70 3526 5128</div>
+        <div>✉ Email: SpringsFarmng1@gmail.com
+        </div>
+      </div>
+    </div>
+
+    <form id="contact-form" class="contact-form">
+      <input type="text" name="name" placeholder="Your Name" required>
+<input type="email" name="email" placeholder="Your Email" required>
+<textarea name="message" placeholder="Your Message" required></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-container cf-scroll">
+
+    <div>
+      <h4>About Us</h4>
+      <p>Producing premium palm oil with sustainable practices.</p>
+    </div>
+
+    <div>
+      <h4>Quick Links</h4>
+      <a href="#about">About</a>
+      <a href="#vision-mission">Vision & Mission</a>
+      <a href="#testimonials">Testimonials</a>
+      <a href="#contact-form">Contact</a>
+    </div>
+
+    <div>
+      <h4>Services</h4>
+      <a href="#">Palm Oil Supply</a>
+      <a href="#">Processing</a>
+      <a href="#">Logistics</a>
+    </div>
+
+    <div>
+      <h4>Follow Us</h4>
+      <a href="#">Facebook</a>
+      <a href="#">Instagram</a>
+      <a href="#">LinkedIn</a>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    © 2025 Palm Oil Company. All rights reserved.
+  </div>
+</footer>
+<!-- Loading Spinner -->
+<div id="loading-spinner">
+  <div class="spinner"></div>
+  <p>Sending message...</p>
+</div>
+
+<script>
+document.getElementById("contact-form").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const spinner = document.getElementById("loading-spinner");
+  const submitBtn = this.querySelector("button");
+
+  spinner.style.display = "flex";
+  submitBtn.disabled = true;
+
+  emailjs.sendForm(
+    "service_uuk7zqi",
+    "template_w1i4k1x",
+    this
+  )
+  .then(() => {
+    spinner.style.display = "none";
+    submitBtn.disabled = false;
+    alert("Message sent successfully!");
+    this.reset();
+  })
+  .catch(error => {
+    spinner.style.display = "none";
+    submitBtn.disabled = false;
+    alert("Failed to send message");
+    console.error("EmailJS Error:", error);
+  });
+});
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+
+<script>
+(function(){
+  emailjs.init("S6TruRXKgiZ6qS6u9");
+})();
+</script>
+
+<script>
+document.getElementById("contact-form").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  emailjs.sendForm(
+    "service_uuk7zqi",
+    "template_w1i4k1x",
+    this
+  )
+  .then(function() {
+    alert("Message sent successfully!");
+    document.getElementById("contact-form").reset();
+  }, function(error) {
+    alert("Failed to send message. Try again.");
+    console.log(error);
+  });
+});
+</script>
+
+<script>
+/* =====================
+   SCROLL-IN ANIMATION
+===================== */
+document.addEventListener("DOMContentLoaded", function () {
+  const cfItems = document.querySelectorAll(".cf-scroll");
+
+  function revealOnScroll() {
+    cfItems.forEach(item => {
+      const itemTop = item.getBoundingClientRect().top;
+      const windowHeight = window.innerHeight;
+
+      if (itemTop < windowHeight - 0.4) {
+        item.classList.add("show");
+      }
+    });
+  }
+
+  window.addEventListener("scroll", revealOnScroll);
+  revealOnScroll();
+});
+</script>
+
+</body>
+</html>
+
+
+
+
+<script>
+/* =====================
+   SCROLL-IN ANIMATION
+===================== */
+document.addEventListener("DOMContentLoaded", function () {
+  const tmScrollItems = document.querySelectorAll(".tm-scroll");
+
+  function revealOnScroll() {
+    tmScrollItems.forEach(item => {
+      const itemTop = item.getBoundingClientRect().top;
+      const windowHeight = window.innerHeight;
+
+      if (itemTop < windowHeight - 100) {
+        item.classList.add("show");
+      }
+    });
+  }
+
+  window.addEventListener("scroll", revealOnScroll);
+  revealOnScroll();
+});
+</script>
+
+</body>
+</html>
+
+
+
+<script>
+/* Scroll-in animation for Vision & Mission (separate variable) */
+document.addEventListener("DOMContentLoaded", function () {
+  const vmAnimatedItems = document.querySelectorAll(".vm-scroll-animate");
+
+  function revealVMOnScroll() {
+    vmAnimatedItems.forEach(item => {
+      const itemTop = item.getBoundingClientRect().top;
+      const windowHeight = window.innerHeight;
+
+      if (itemTop < windowHeight - 100) {
+        item.classList.add("show");
+      }
+    });
+  }
+
+  window.addEventListener("scroll", revealVMOnScroll);
+  revealVMOnScroll();
+});
+</script>
+
+
+
+<script>
+/* =====================
+   SCROLL-IN ANIMATION
+===================== */
+const animatedItems = document.querySelectorAll(".scroll-animate");
+
+function revealOnScroll() {
+  animatedItems.forEach(item => {
+    const itemTop = item.getBoundingClientRect().top;
+    const windowHeight = window.innerHeight;
+
+    if (itemTop < windowHeight - 100) {
+      item.classList.add("show");
+    }
+  });
+}
+
+window.addEventListener("scroll", revealOnScroll);
+revealOnScroll();
+</script>
+
+
+
+
+<script>
+let slideIndex = 0;
+let slides = document.querySelectorAll(".slide");
+let dots = document.querySelectorAll(".dot");
+let autoSlide;
+
+function showSlide(index) {
+  slides.forEach((slide, i) => {
+    slide.classList.remove("active");
+    dots[i].classList.remove("active");
+  });
+  slides[index].classList.add("active");
+  dots[index].classList.add("active");
+  slideIndex = index;
+}
+
+function changeSlide(n) {
+  let newIndex = (slideIndex + n + slides.length) % slides.length;
+  showSlide(newIndex);
+  restartAutoSlide();
+}
+
+function goToSlide(n) {
+  showSlide(n);
+  restartAutoSlide();
+}
+
+function startAutoSlide() {
+  autoSlide = setInterval(() => changeSlide(1), 4000);
+}
+
+function restartAutoSlide() {
+  clearInterval(autoSlide);
+  startAutoSlide();
+}
+
+startAutoSlide();
+</script>
+
+
+<script>
+function openNav() {
+  document.getElementById("mobileMenu").style.width = "260px";
+}
+
+function closeNav() {
+  document.getElementById("mobileMenu").style.width = "0";
+}
+</script>
+
+</body>
+</html>
+
+
+<style>
+/* =====================
+   AI CHAT WIDGET
+===================== */
+.ai-chat-btn {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: #ff9800;
+  color: white;
+  border-radius: 50%;
+  width: 60px;
+  height: 60px;
+  font-size: 24px;
+  border: none;
+  cursor: pointer;
+  z-index: 9999;
+}
+
+.ai-chat-box {
+  position: fixed;
+  bottom: 90px;
+  right: 20px;
+  width: 320px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  display: none;
+  flex-direction: column;
+  z-index: 9999;
+}
+
+.ai-chat-header {
+  background: #111;
+  color: white;
+  padding: 15px;
+  font-weight: bold;
+  border-radius: 12px 12px 0 0;
+}
+
+.ai-chat-messages {
+  padding: 15px;
+  height: 250px;
+  overflow-y: auto;
+  font-size: 14px;
+}
+
+.ai-msg {
+  margin-bottom: 10px;
+}
+
+.ai {
+  color: #ff9800;
+}
+
+.user {
+  text-align: right;
+  color: #333;
+}
+
+.ai-chat-input {
+  display: flex;
+  border-top: 1px solid #ddd;
+}
+
+.ai-chat-input input {
+  flex: 1;
+  border: none;
+  padding: 12px;
+  outline: none;
+}
+
+.ai-chat-input button {
+  background: #ff9800;
+  border: none;
+  color: white;
+  padding: 12px;
+  cursor: pointer;
+}
+/* =====================
+   STICKY HEADER
+===================== */
+#main-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: #fff;
+}
+
+/* Optional shadow when scrolling */
+#main-header.scrolled {
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+</style>
+
+<button class="ai-chat-btn" onclick="toggleAI()">🤖</button>
+
+<div class="ai-chat-box" id="aiChat">
+  <div class="ai-chat-header">AI Assistant</div>
+  <div class="ai-chat-messages" id="aiMessages">
+    <div class="ai-msg ai">Hello 👋 How can I help you today?</div>
+  </div>
+  <div class="ai-chat-input">
+    <input type="text" id="aiInput" placeholder="Type your message...">
+    <button onclick="sendAI()">Send</button>
+  </div>
+</div>
+
+<script>
+function toggleAI() {
+  const chat = document.getElementById("aiChat");
+  chat.style.display = chat.style.display === "flex" ? "none" : "flex";
+}
+
+function sendAI() {
+  const input = document.getElementById("aiInput");
+  const messages = document.getElementById("aiMessages");
+  const userText = input.value.trim();
+
+  if (!userText) return;
+
+  messages.innerHTML += `<div class="ai-msg user">${userText}</div>`;
+
+  let reply = "I'm here to help!";
+
+  if (userText.toLowerCase().includes("investment")) {
+    reply = "You want to invest, kindly contact us using the form below or email us directly.";
+  } else if (userText.toLowerCase().includes("service")) {
+    reply = "We provide high-quality palm oil supply and processing services.";
+  } else if (userText.toLowerCase().includes("location")) {
+    reply = "We are based in Nigeria 🇳🇬.";
+  }
+
+  setTimeout(() => {
+    messages.innerHTML += `<div class="ai-msg ai">${reply}</div>`;
+    messages.scrollTop = messages.scrollHeight;
+  }, 600);
+
+  input.value = "";
+}
+</script>
+
+<script>
+window.addEventListener("scroll", () => {
+  const header = document.getElementById("main-header");
+  header.classList.toggle("scrolled", window.scrollY > 10);
+});
+</script>
